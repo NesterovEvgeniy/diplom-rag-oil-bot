@@ -1,0 +1,79 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: diplom-rag-oil-qdrant-local
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    restart: unless-stopped
+
+  viewer:
+    build:
+      context: .
+      dockerfile: docker/dockerfile.app
+    container_name: diplom-rag-oil-viewer-local
+    command: python -m uvicorn src.web.app:app --host 0.0.0.0 --port 8000
+    env_file:
+      - .env
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_COLLECTION: aroma_chunks_bge_m3_extended_v1
+      LLM_BASE_URL: http://host.docker.internal:1234/v1
+      EMBED_BASE_URL: http://host.docker.internal:1234/v1
+      VIEWER_BASE_URL: http://127.0.0.1:8000
+      SOURCE_VIEWER_BASE_URL: http://127.0.0.1:8000
+      RAG_DEFAULT_CORPUS: ""
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data/source_catalog.json:/app/data/source_catalog.json:ro
+      - ./data/sources_raw:/app/data/sources_raw:ro
+      - ./data/page_maps:/app/data/page_maps:ro
+      - ./data/metadata:/app/data/metadata:ro
+      - ./data/processed:/app/data/processed:ro
+      - ./data/runtime:/app/data/runtime
+    depends_on:
+      - qdrant
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5).read()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped
+
+  telegram_bot:
+    build:
+      context: .
+      dockerfile: docker/dockerfile.app
+    container_name: diplom-rag-oil-telegram-bot-local
+    command: python -m src.bot.main
+    env_file:
+      - .env
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_COLLECTION: aroma_chunks_bge_m3_extended_v1
+      LLM_BASE_URL: http://host.docker.internal:1234/v1
+      EMBED_BASE_URL: http://host.docker.internal:1234/v1
+      VIEWER_BASE_URL: http://127.0.0.1:8000
+      SOURCE_VIEWER_BASE_URL: ${SOURCE_VIEWER_BASE_URL:-http://127.0.0.1:8000}
+      RAG_DEFAULT_CORPUS: ""
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data/source_catalog.json:/app/data/source_catalog.json:ro
+      - ./data/page_maps:/app/data/page_maps:ro
+      - ./data/metadata:/app/data/metadata:ro
+      - ./data/processed:/app/data/processed:ro
+      - ./data/runtime:/app/data/runtime
+    depends_on:
+      - qdrant
+      - viewer
+    restart: unless-stopped
+
+volumes:
+  qdrant_storage:

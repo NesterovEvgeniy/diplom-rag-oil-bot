@@ -1,0 +1,16 @@
+.git
+.pytest_cache
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.env
+.env.*
+data/runtime
+data/evaluation
+data/sources_raw
+data/processed
+diplom_rag_oil_bot.egg-info
+*.sqlite3
+*.log
+*.xlsx

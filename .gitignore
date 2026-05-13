@@ -1,0 +1,141 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Build/install artifacts
+build/
+dist/
+*.egg-info/
+pip-wheel-metadata/
+
+# IDE/OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.ds_store
+thumbs.db
+
+# Runtime/logs
+*.log
+logs/
+data/runtime/**
+!data/runtime/
+!data/runtime/.gitkeep
+!data/runtime/exports/
+data/runtime/exports/**
+!data/runtime/exports/.gitkeep
+
+# Local indexes and RAG artifacts
+data/indexes/
+data/bm25/
+*.pkl
+*.pickle
+*.joblib
+*.sqlite
+*.sqlite3
+*.db
+
+# Temporary documents
+*.tmp
+*.temp
+~$*
+*.bak
+.cleanup_backup/
+project_files.txt
+project_tree.md
+
+# Large source and derived files
+data/sources_raw/*
+data/sources_raw/**/*.pdf
+!data/sources_raw/
+!data/sources_raw/.gitkeep
+!data/sources_raw/test_corpus/
+!data/sources_raw/test_corpus/.gitkeep
+!data/sources_raw/experimental_corpus/
+!data/sources_raw/experimental_corpus/.gitkeep
+!data/sources_raw/extended_corpus/
+!data/sources_raw/extended_corpus/.gitkeep
+data/processed/page_texts/*
+data/processed/page_texts/**/*.jsonl
+!data/processed/page_texts/
+!data/processed/page_texts/.gitkeep
+data/processed/chunks/*
+data/processed/chunks/**/*.jsonl
+!data/processed/chunks/
+!data/processed/chunks/.gitkeep
+data/metadata/*
+!data/metadata/.gitkeep
+data/evaluation/*
+!data/evaluation/.gitkeep
+data/processed/embeddings/
+
+# local secrets
+.env
+*.env
+!.env.example
+
+# python cache
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# local cleanup/backups
+.cleanup_backup/
+
+# raw pdf corpus
+data/sources_raw/**
+!data/sources_raw/
+!data/sources_raw/**/
+!data/sources_raw/**/.gitkeep
+
+# processed corpus artifacts
+data/processed/chunks/**
+!data/processed/chunks/
+!data/processed/chunks/**/
+!data/processed/chunks/**/.gitkeep
+
+data/processed/page_texts/**
+!data/processed/page_texts/
+!data/processed/page_texts/**/
+!data/processed/page_texts/**/.gitkeep
+
+data/processed/embeddings/**
+!data/processed/embeddings/
+!data/processed/embeddings/**/
+!data/processed/embeddings/**/.gitkeep
+
+# runtime logs and databases
+data/runtime/**
+!data/runtime/
+!data/runtime/**/
+!data/runtime/**/.gitkeep
+
+*.db
+*.sqlite
+*.sqlite3
+logs/
+qdrant_storage/
+
+# local evaluation artifacts in root data
+data/evaluation/**
+!data/evaluation/
+!data/evaluation/.gitkeep
+git_add_dry_run.txt
